@@ -1,0 +1,60 @@
+<article class="article" role="main" aria-labelledby="article-{{ article.id }}">
+  <div class="container" data-animate>
+    <header class="article__header">
+      <h1 id="article-{{ article.id }}">{{ article.title }}</h1>
+      <p class="article__meta">
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{- article.published_at | date: format: 'date' -}}
+        </time>
+        <span>•</span>
+        <span>{{ article.author }}</span>
+      </p>
+    </header>
+    <div class="article__image">
+      {% if article.image %}
+        {{ article.image | image_url: width: 1600 | image_tag: class: 'article__featured-image', alt: article.title }}
+      {% endif %}
+    </div>
+    <div class="article__content">{{ article.content }}</div>
+    {% if blog.comments_enabled? %}
+      <section class="article__comments">
+        <h2>{{ 'blogs.article.comments' | t }}</h2>
+        {% if article.comments_count > 0 %}
+          <ul role="list">
+            {% for comment in article.comments %}
+              <li>
+                <p>
+                  <strong>{{ comment.author }}</strong> {{ comment.created_at | date: format: 'date_at_time' }}
+                </p>
+                <div>{{ comment.content }}</div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>{{ 'blogs.article.no_comments' | t }}</p>
+        {% endif %}
+        {% form 'new_comment', article %}
+          <label for="comment-author">{{ 'blogs.article.name' | t }}</label>
+          <input type="text" name="comment[author]" id="comment-author" required>
+          <label for="comment-email">{{ 'blogs.article.email' | t }}</label>
+          <input type="email" name="comment[email]" id="comment-email" required>
+          <label for="comment-body">{{ 'blogs.article.message' | t }}</label>
+          <textarea name="comment[body]" id="comment-body" rows="6" required></textarea>
+          <button type="submit">{{ 'blogs.article.post' | t }}</button>
+        {% endform %}
+      </section>
+    {% endif %}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Main article",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Article"
+    }
+  ]
+}
+{% endschema %}

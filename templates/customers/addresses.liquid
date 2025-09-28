@@ -1,0 +1,44 @@
+<section class="customer-addresses" role="main" aria-labelledby="addresses-title">
+  <div class="container">
+    <h1 id="addresses-title">{{ 'customer.addresses.title' | t }}</h1>
+    <a class="button" href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a>
+
+    <div class="addresses__list">
+      {% paginate customer.addresses by 10 %}
+        {% for address in customer.addresses %}
+          <article class="address" id="Address{{ address.id }}">
+            <h2>
+              {{ address.first_name }}
+              {{ address.last_name }}
+            </h2>
+            <div>{{ address | format_address }}</div>
+            {% if address == customer.default_address %}
+              <p>{{ 'customer.addresses.default' | t }}</p>
+            {% endif %}
+            <div class="address__actions">
+              <a href="{{ address.url }}">{{ 'customer.addresses.edit' | t }}</a>
+              <form method="post" action="{{ address.url }}">
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit">{{ 'customer.addresses.delete' | t }}</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+        {% if customer.addresses_count < 1 %}
+          <p>{{ 'customer.addresses.empty' | t }}</p>
+        {% endif %}
+        {% if paginate.pages > 1 %}
+          <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.title' | t }}">
+            {{ paginate | default_pagination }}
+          </nav>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+
+    <h2>{{ 'customer.addresses.add_new' | t }}</h2>
+    {% form 'customer_address', customer.new_address %}
+      {% render 'customer-address-form' %}
+      <button type="submit">{{ 'customer.addresses.save' | t }}</button>
+    {% endform %}
+  </div>
+</section>

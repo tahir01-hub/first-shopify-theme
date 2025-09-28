@@ -1,0 +1,90 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "مواد پر جائیں"
+    },
+    "search": {
+      "title": "تلاش",
+      "placeholder": "مصنوعات تلاش کریں",
+      "submit": "تلاش کریں",
+      "results_with_count": "تلاش کے نتائج ({{ count }})",
+      "no_results": "کوئی نتیجہ نہیں ملا"
+    },
+    "404": {
+      "title": "صفحہ نہیں ملا",
+      "description": "جس صفحہ کی آپ تلاش کر رہے ہیں وہ دستیاب نہیں ہے۔",
+      "link": "ہوم پیج پر واپس جائیں"
+    },
+    "pagination": {
+      "title": "صفحہ بندی"
+    },
+    "password": {
+      "title": "جلد آرہے ہیں",
+      "subtitle": "ہم بہت جلد اپنا اسٹور لانچ کر رہے ہیں۔",
+      "enter_password": "اسٹور کا پاس ورڈ درج کریں",
+      "submit": "داخل ہوں",
+      "contact": "پاس ورڈ درکار ہے؟ ہم سے رابطہ کریں"
+    },
+    "cart": {
+      "title": "کارٹ"
+    }
+  },
+  "sections": {
+    "footer": {
+      "about_title": "ہمارے بارے میں",
+      "about_text": "ہم روزمرہ استعمال کے لئے معیاری مصنوعات فراہم کرتے ہیں۔",
+      "links_title": "اہم روابط",
+      "newsletter_title": "اپ ڈیٹس حاصل کریں",
+      "email_placeholder": "اپنا ای میل درج کریں",
+      "submit_label": "سبسکرائب کریں",
+      "no_menu": "تھییم ایڈیٹر میں مینو منتخب کریں۔"
+    },
+    "featured_collection": {
+      "empty": "اس کلیکشن میں کوئی مصنوعات نہیں",
+      "view_all": "سب دیکھیں"
+    },
+    "hero": {
+      "scroll": "نیچے جائیں"
+    },
+    "promo_countdown": {
+      "days": "دن",
+      "hours": "گھنٹے",
+      "minutes": "منٹ",
+      "seconds": "سیکنڈ"
+    },
+    "collection_showcase": {
+      "placeholder": "کلیکشن شامل کریں",
+      "products": "مصنوعات",
+      "configure_collection": "کلیکشن منتخب کریں",
+      "shop_now": "ابھی خریدیں"
+    },
+    "faq": {
+      "toggle_open": "جواب کھولیں",
+      "toggle_close": "جواب بند کریں"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "کارٹ میں شامل کریں",
+      "sold_out": "اسٹاک ختم",
+      "on_sale": "سیل",
+      "image_unavailable": "تصویر دستیاب نہیں"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "آپ کا کارٹ",
+      "subtotal": "سب ٹوٹل",
+      "update": "کارٹ اپ ڈیٹ کریں",
+      "checkout": "چیک آؤٹ",
+      "continue_shopping": "خریداری جاری رکھیں",
+      "empty": "آپ کا کارٹ خالی ہے"
+    },
+    "label": {
+      "product": "مصنوع",
+      "price": "قیمت",
+      "quantity": "مقدار",
+      "total": "کل"
+    }
+  }
+}

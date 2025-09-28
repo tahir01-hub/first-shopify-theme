@@ -1,0 +1,25 @@
+{
+  "name": "first-shopify-by-tahir",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/shopify-with-env.js theme dev",
+    "serve": "node scripts/shopify-with-env.js theme dev --live-reload",
+    "push": "node scripts/shopify-with-env.js theme push",
+    "pull": "node scripts/shopify-with-env.js theme pull",
+    "lint": "node scripts/shopify-with-env.js theme check",
+    "format": "prettier --write \"**/*.{liquid,json,js,css}\"",
+    "build:clean": "shx rm -rf dist && shx mkdir -p dist",
+    "build:zip": "npm run lint && npm run build:clean && bestzip dist/first-shopify-by-tahir-theme.zip assets config layout locales sections snippets templates .theme-check.yml README.md",
+    "postbuild:zip": "shx cp dist/first-shopify-by-tahir-theme.zip first-shopify-by-tahir-theme.zip",
+    "deploy": "npm run build:zip && node scripts/shopify-with-env.js theme push"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^3.60.1",
+    "prettier": "^3.3.3",
+    "@shopify/prettier-plugin-liquid": "^1.4.2",
+    "dotenv": "^16.4.5",
+    "bestzip": "^2.2.1",
+    "shx": "^0.3.4"
+  }
+}

@@ -1,0 +1,52 @@
+<section class="blog" role="main" aria-labelledby="blog-{{ blog.id }}">
+  <div class="container" data-animate>
+    <header class="blog__header">
+      <h1 id="blog-{{ blog.id }}">{{ blog.title }}</h1>
+      {% if blog.all_tags.size > 0 %}
+        <nav class="blog__tags" aria-label="{{ 'blogs.article.tags' | t }}">
+          <ul role="list">
+            {% for tag in blog.all_tags %}
+              <li>
+                <a href="{{ blog.url }}?tag={{ tag | handle }}">{{ tag }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+    </header>
+    <div class="blog__articles">
+      {% paginate blog.articles by 6 %}
+        <ul role="list" class="blog__article-list">
+          {% for article in blog.articles %}
+            <li class="blog__article-item">
+              <article>
+                <h2>
+                  <a href="{{ article.url }}">{{ article.title }}</a>
+                </h2>
+                <p>{{ article.excerpt | strip_html | truncate: 160 }}</p>
+                <a class="blog__read-more" href="{{ article.url }}">{{ 'blogs.article.read_more' | t }}</a>
+              </article>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if paginate.pages > 1 %}
+          <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.title' | t }}">
+            {{ paginate | default_pagination }}
+          </nav>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main blog",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Blog"
+    }
+  ]
+}
+{% endschema %}

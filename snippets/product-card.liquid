@@ -1,0 +1,24 @@
+<article
+  class="product-card"
+  {% if block %}
+    {{ block.shopify_attributes -}}
+  {% endif %}
+>
+  <a class="product-card__link" href="{{ product.url }}">
+    <div class="product-card__media">
+      {% if product.featured_image %}
+        {{
+          product.featured_image
+          | image_url: width: 800
+          | image_tag: class: 'product-card__image', alt: product.title
+        }}
+      {% else %}
+        <div class="product-card__placeholder">{{ 'products.product.image_unavailable' | t }}</div>
+      {% endif %}
+    </div>
+    <div class="product-card__info">
+      <h3 class="product-card__title">{{ product.title }}</h3>
+      <span class="product-card__price">{{ product.price | money }}</span>
+    </div>
+  </a>
+</article>

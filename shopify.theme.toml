@@ -1,0 +1,6 @@
+[environments.dev]
+store = "your-store-name.myshopify.com"
+theme = ""
+ignore = [
+  "config/settings_data.json"
+]

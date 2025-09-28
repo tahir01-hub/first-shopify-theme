@@ -1,0 +1,126 @@
+<section class="testimonials" role="region" aria-labelledby="TestimonialsHeading">
+  <div class="container" data-animate>
+    <div class="testimonials__intro">
+      {% assign testimonials_eyebrow = section.settings.eyebrow %}
+      {% if testimonials_eyebrow == blank %}
+        {% assign testimonials_eyebrow = 'sections.customer_testimonials.eyebrow' | t %}
+      {% endif %}
+      <p class="testimonials__eyebrow">{{ testimonials_eyebrow }}</p>
+      <h2 id="TestimonialsHeading" class="testimonials__heading">{{ section.settings.heading }}</h2>
+      <p class="testimonials__subheading">{{ section.settings.subheading }}</p>
+      {% assign testimonial_disclaimer = section.settings.disclaimer | default: settings.testimonial_disclaimer %}
+      {% if testimonial_disclaimer != blank %}
+        <p class="testimonials__disclaimer">{{ testimonial_disclaimer }}</p>
+      {% endif %}
+    </div>
+    <div class="testimonials__grid">
+      {% for block in section.blocks %}
+        <article
+          class="testimonial-card"
+          role="article"
+          aria-label="{{ block.settings.customer_name }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="testimonial-card__rating" aria-hidden="true">
+            {% for i in (1..block.settings.rating) %}
+              <span>★</span>
+            {% endfor %}
+          </div>
+          <blockquote class="testimonial-card__quote">
+            <p>“{{ block.settings.quote }}”</p>
+          </blockquote>
+          <footer class="testimonial-card__footer">
+            <p class="testimonial-card__name">{{ block.settings.customer_name }}</p>
+            <p class="testimonial-card__meta">{{ block.settings.location }}</p>
+          </footer>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer testimonials",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Loved nationwide"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What shoppers in Pakistan say"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Real feedback from COD and pre-paid customers across Karachi, Lahore, Islamabad, and beyond."
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "info": "Use this field to disclose how testimonials are collected.",
+      "default": "Testimonials collected from verified buyers. Individual results may vary."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Customer name",
+          "default": "Ayesha M."
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location",
+          "default": "Lahore"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating (1-5)",
+          "default": 5,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Delivery was super quick and the quality is premium—will definitely order again!"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Customer testimonials",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

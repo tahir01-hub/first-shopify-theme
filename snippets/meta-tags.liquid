@@ -1,0 +1,16 @@
+<meta name="description" content="{{ page_description | escape }}">
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+{% if page_description != blank %}
+  <meta property="og:description" content="{{ page_description | escape }}">
+{% endif %}
+{% if product %}
+  <meta property="og:type" content="product">
+  <meta property="og:image" content="{{ product.featured_image | image_url: width: 1200 }}">
+{% elsif article %}
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="{{ article.image | image_url: width: 1200 }}">
+{% else %}
+  <meta property="og:type" content="website">
+{% endif %}

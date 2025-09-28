@@ -1,0 +1,38 @@
+<section class="list-collections" role="main" aria-labelledby="list-collections-title">
+  <div class="container" data-animate>
+    <h1 id="list-collections-title">{{ 'collections.general.title' | t }}</h1>
+    {% if collections.size > 0 %}
+      <ul class="list-collections__grid" role="list">
+        {% for collection in collections %}
+          <li class="list-collections__item">
+            <a href="{{ collection.url }}">
+              <h2>{{ collection.title }}</h2>
+              {% if collection.featured_image %}
+                {{
+                  collection.featured_image
+                  | image_url: width: 800
+                  | image_tag: class: 'list-collections__image', alt: collection.title
+                }}
+              {% endif %}
+              <p>{{ collection.description | strip_html | truncate: 120 }}</p>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>{{ 'collections.general.no_collections' | t }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "List collections",
+  "settings": [],
+  "presets": [
+    {
+      "name": "List collections"
+    }
+  ]
+}
+{% endschema %}

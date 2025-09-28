@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Theme settings",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "color",
+        "id": "primary_color",
+        "label": "Primary accent color",
+        "default": "#1f73b7"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Body text color",
+        "default": "#121212"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable scroll animations",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_reduced_motion",
+        "label": "Respect reduced motion preferences",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_twitter",
+        "label": "Twitter / X"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Regional settings",
+    "settings": [
+      {
+        "type": "text",
+        "id": "support_phone",
+        "label": "Support phone (PK format)",
+        "default": "+92 300 0000000"
+      },
+      {
+        "type": "text",
+        "id": "support_whatsapp",
+        "label": "WhatsApp number",
+        "default": "+92 300 0000000"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Support email",
+        "default": "support@example.pk"
+      },
+      {
+        "type": "textarea",
+        "id": "shipping_note",
+        "label": "Shipping note",
+        "default": "Free delivery in Karachi, Lahore & Islamabad on orders over PKR 5,000."
+      }
+    ]
+  },
+  {
+    "name": "Compliance",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "testimonial_disclaimer",
+        "label": "Testimonials disclaimer",
+        "default": "Customer statements are based on individual experiences. Replace demo content with real reviews before publishing."
+      },
+      {
+        "type": "textarea",
+        "id": "marketing_disclaimer",
+        "label": "Marketing disclaimer",
+        "default": "Ensure all promotional claims comply with local regulations and Shopify policies."
+      }
+    ]
+  }
+]

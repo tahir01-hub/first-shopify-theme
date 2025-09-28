@@ -1,0 +1,104 @@
+{% liquid
+  assign collection = collections[section.settings.collection]
+%}
+
+<section class="featured-collection" role="region" aria-label="{{ section.settings.heading }}">
+  <div class="container" data-animate>
+    <div class="featured-collection__header">
+      <div class="featured-collection__intro">
+        <p class="featured-collection__eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="featured-collection__heading">{{ section.settings.heading }}</h2>
+        {% if section.settings.description != blank %}
+          <p class="featured-collection__description">{{ section.settings.description }}</p>
+        {% endif %}
+      </div>
+      {% if section.settings.show_view_all and collection %}
+        <a class="featured-collection__view-all" href="{{ section.settings.view_all_link | default: collection.url }}">
+          {{- 'sections.featured_collection.view_all' | t -}}
+        </a>
+      {% endif %}
+    </div>
+    {% if collection and collection.products_count > 0 %}
+      <div class="featured-collection__grid featured-collection__grid--{{ section.settings.layout_style }}">
+        {% for product in collection.products limit: section.settings.product_count %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>{{ 'sections.featured_collection.empty' | t }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Featured now"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured products"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Curated bestsellers with COD and express delivery."
+    },
+    {
+      "type": "range",
+      "id": "product_count",
+      "label": "Products to show",
+      "default": 4,
+      "min": 2,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout style",
+      "default": "grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        }
+      ],
+      "info": "Carousel layout requires at least four products."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all link",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link override"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

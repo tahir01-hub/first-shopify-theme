@@ -1,0 +1,94 @@
+<section class="faq" role="region" aria-labelledby="FaqHeading">
+  <div class="container" data-animate>
+    <header class="faq__header">
+      <p class="faq__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 id="FaqHeading" class="faq__heading">{{ section.settings.heading }}</h2>
+      <p class="faq__subheading">{{ section.settings.subheading }}</p>
+    </header>
+    <div class="faq__accordion" role="list">
+      {% for block in section.blocks %}
+        <article class="faq__item" role="listitem" {{ block.shopify_attributes }}>
+          <button
+            class="faq__question"
+            type="button"
+            aria-expanded="false"
+            aria-controls="FaqAnswer{{ block.id }}"
+            data-faq-toggle
+            data-label-open="{{ 'sections.faq.toggle_close' | t }}"
+            data-label-closed="{{ 'sections.faq.toggle_open' | t }}"
+          >
+            <span>{{ block.settings.question }}</span>
+            <span class="faq__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq__answer" id="FaqAnswer{{ block.id }}" hidden>
+            <p>{{ block.settings.answer }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Need help?"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Cover shipping, returns, sizing, or COD policies customers ask about most."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Do you offer cash on delivery?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Yes! COD is available nationwide for orders up to PKR 10,000."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

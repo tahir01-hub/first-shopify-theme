@@ -1,0 +1,194 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content"
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search products",
+      "submit": "Search",
+      "results_with_count": "Search results ({{ count }})",
+      "no_results": "No results found"
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "The page you're looking for doesn't exist.",
+      "link": "Return to homepage"
+    },
+    "pagination": {
+      "title": "Pagination"
+    },
+    "password": {
+      "title": "Opening soon",
+      "subtitle": "We'll be launching our store soon.",
+      "enter_password": "Enter store password",
+      "submit": "Enter",
+      "contact": "Need the password? Contact us at"
+    },
+    "cart": {
+      "title": "Cart"
+    }
+  },
+  "sections": {
+    "footer": {
+      "about_title": "About our brand",
+      "about_text": "We curate high-quality essentials for everyday living.",
+      "links_title": "Quick links",
+      "newsletter_title": "Stay in the loop",
+      "email_placeholder": "Enter your email",
+      "submit_label": "Subscribe",
+      "no_menu": "Select a menu for this column in the theme editor."
+    },
+    "featured_collection": {
+      "empty": "No products found in this collection",
+      "view_all": "View all"
+    },
+    "hero": {
+      "scroll": "Scroll"
+    },
+    "promo_countdown": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds"
+    },
+    "value_props": {
+      "default_eyebrow": "Why shop with us"
+    },
+    "customer_testimonials": {
+      "eyebrow": "Loved nationwide"
+    },
+    "social_proof": {
+      "eyebrow": "Featured by"
+    },
+    "faq": {
+      "toggle_open": "Expand answer",
+      "toggle_close": "Collapse answer"
+    },
+    "collection_showcase": {
+      "placeholder": "Add a collection",
+      "products": "products",
+      "configure_collection": "Choose a collection",
+      "shop_now": "Shop now"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "on_sale": "Sale",
+      "image_unavailable": "Image unavailable"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your cart",
+      "subtotal": "Subtotal",
+      "update": "Update cart",
+      "checkout": "Checkout",
+      "continue_shopping": "Continue shopping",
+      "empty": "Your cart is currently empty"
+    },
+    "label": {
+      "product": "Product",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total"
+    }
+  },
+  "blogs": {
+    "article": {
+      "comments": "Comments",
+      "no_comments": "No comments yet",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "post": "Post comment",
+      "read_more": "Read more",
+      "tags": "Tags"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title_html": "{{ value }} Gift card",
+      "no_expiry": "This gift card never expires.",
+      "redeem_html": "Use this code at checkout",
+      "print": "Print gift card"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Collections",
+      "no_matches": "No products found",
+      "no_collections": "No collections available"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "forgot_password": "Forgot your password?",
+      "new_customer": "New customer?",
+      "create_account": "Create an account"
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset your password",
+      "subtext": "Enter a new password for your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset"
+    },
+    "account": {
+      "title": "My account",
+      "details": "Contact details",
+      "log_out": "Log out"
+    },
+    "orders": {
+      "title": "Your orders",
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment",
+      "fulfillment_status": "Fulfillment",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "addresses": {
+      "title": "Your addresses",
+      "add_new": "Add a new address",
+      "save": "Save address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "default": "Default address",
+      "empty": "You haven't saved any addresses yet.",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address line 1",
+      "address2": "Address line 2",
+      "city": "City",
+      "country": "Country",
+      "province": "State/Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address"
+    }
+  }
+}

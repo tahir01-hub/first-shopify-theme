@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ page_title | escape }}</title>
+    {% render 'meta-tags' %}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        {% if settings.primary_color != blank %}
+          --color-accent: {{ settings.primary_color }};
+        {% endif %}
+        {% if settings.text_color != blank %}
+          --color-text: {{ settings.text_color }};
+        {% endif %}
+      }
+    </style>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body
+    class="no-js"
+    data-animations-enabled="{{ settings.enable_animations | default: true }}"
+    data-respect-reduced-motion="{{ settings.enable_reduced_motion | default: true }}"
+    data-faq-open-label="{{ 'sections.faq.toggle_open' | t }}"
+    data-faq-close-label="{{ 'sections.faq.toggle_close' | t }}"
+  >
+    <a class="skip-to-content" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+    {% section 'header' %}
+    <main id="MainContent" role="main">
+      {{ content_for_layout }}
+    </main>
+    {% section 'footer' %}
+  </body>
+</html>

@@ -1,0 +1,11 @@
+<section class="gift-card" role="main" aria-labelledby="gift-card-title">
+  <div class="container">
+    <h1 id="gift-card-title">{{ 'gift_cards.issued.title_html' | t: value: gift_card.balance | money }}</h1>
+    <p>{{ 'gift_cards.issued.no_expiry' | t }}</p>
+    <div class="gift-card__code">
+      <p>{{ 'gift_cards.issued.redeem_html' | t }}</p>
+      <strong>{{ gift_card.code | format_code }}</strong>
+    </div>
+    <a class="gift-card__print" href="javascript:window.print();">{{ 'gift_cards.issued.print' | t }}</a>
+  </div>
+</section>

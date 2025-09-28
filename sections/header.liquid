@@ -1,0 +1,61 @@
+<header class="site-header" role="banner">
+  <div class="container">
+    <a class="site-logo" href="{{ routes.root_url }}" title="{{ shop.name }}">
+      {% if settings.logo != blank %}
+        {{ settings.logo | image_url: width: 200 | image_tag: class: 'site-logo__image', alt: shop.name }}
+      {% else %}
+        <span class="site-logo__text">{{ shop.name }}</span>
+      {% endif %}
+    </a>
+    {% assign main_menu_handle = section.settings.main_menu | default: 'main-menu' %}
+    {% assign navigation = linklists[main_menu_handle] %}
+    {% if navigation %}
+      <nav class="site-nav" role="navigation">
+        <ul class="site-nav__list" role="list">
+          {% for link in navigation.links %}
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="{{ link.url }}" title="{{ link.title }}">{{ link.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+    <div class="site-actions">
+      <a class="site-actions__item" href="{{ routes.cart_url }}" aria-label="{{ 'general.cart.title' | t }}">
+        {{ 'general.cart.title' | t }} ({{ cart.item_count }})
+      </a>
+      {% if section.settings.enable_search %}
+        <form class="site-actions__search" action="{{ routes.search_url }}" method="get" role="search">
+          <input
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+          >
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "shopify-section-header",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Show search",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

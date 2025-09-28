@@ -1,0 +1,94 @@
+<section class="promo-countdown" role="region" aria-labelledby="PromoCountdownHeading">
+  <div class="container promo-countdown__layout" data-animate>
+    <div class="promo-countdown__content">
+      <p class="promo-countdown__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 id="PromoCountdownHeading" class="promo-countdown__heading">{{ section.settings.heading }}</h2>
+      <p class="promo-countdown__subheading">{{ section.settings.subheading }}</p>
+      {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+        <a class="promo-countdown__cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+      {% endif %}
+      {% if section.settings.disclaimer != blank %}
+        <p class="promo-countdown__disclaimer">{{ section.settings.disclaimer }}</p>
+      {% endif %}
+    </div>
+    <div
+      class="promo-countdown__timer"
+      data-countdown
+      data-countdown-target="{{ section.settings.countdown_deadline }}"
+    >
+      <div class="promo-countdown__unit">
+        <span class="promo-countdown__value" data-countdown-days>00</span>
+        <span class="promo-countdown__label">{{ 'sections.promo_countdown.days' | t }}</span>
+      </div>
+      <div class="promo-countdown__unit">
+        <span class="promo-countdown__value" data-countdown-hours>00</span>
+        <span class="promo-countdown__label">{{ 'sections.promo_countdown.hours' | t }}</span>
+      </div>
+      <div class="promo-countdown__unit">
+        <span class="promo-countdown__value" data-countdown-minutes>00</span>
+        <span class="promo-countdown__label">{{ 'sections.promo_countdown.minutes' | t }}</span>
+      </div>
+      <div class="promo-countdown__unit">
+        <span class="promo-countdown__value" data-countdown-seconds>00</span>
+        <span class="promo-countdown__label">{{ 'sections.promo_countdown.seconds' | t }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo countdown",
+  "tag": "section",
+  "class": "section-promo-countdown",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Limited time"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Mega Savings for Pakistan"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Unlock exclusive bundle deals and same-day delivery in Karachi before the clock runs out."
+    },
+    {
+      "type": "text",
+      "id": "countdown_deadline",
+      "label": "Countdown deadline (ISO 8601)",
+      "default": "2025-12-31T23:59:59+05:00",
+      "info": "Enter a future date/time in ISO format, e.g., 2025-12-31T23:59:59+05:00."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop offer"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "textarea",
+      "id": "disclaimer",
+      "label": "Offer disclaimer",
+      "default": "Offer valid while stocks last. Terms apply."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo countdown"
+    }
+  ]
+}
+{% endschema %}

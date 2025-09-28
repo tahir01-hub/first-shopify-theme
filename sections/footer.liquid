@@ -1,0 +1,67 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__columns">
+      <div class="site-footer__col">
+        <h3>{{ 'sections.footer.about_title' | t }}</h3>
+        <p>{{ 'sections.footer.about_text' | t }}</p>
+      </div>
+      <div class="site-footer__col">
+        <h3>{{ 'sections.footer.links_title' | t }}</h3>
+        {% assign footer_navigation_handle = section.settings.footer_menu | default: 'footer-menu' %}
+        {% assign footer_navigation = linklists[footer_navigation_handle] %}
+        {% if footer_navigation %}
+          <ul role="list">
+            {% for link in footer_navigation.links %}
+              <li>
+                <a href="{{ link.url }}">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>{{ 'sections.footer.no_menu' | t }}</p>
+        {% endif %}
+      </div>
+      <div class="site-footer__col">
+        <h3>{{ 'sections.footer.newsletter_title' | t }}</h3>
+        {% if section.settings.show_newsletter %}
+          {% form 'customer' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <input
+              type="email"
+              name="contact[email]"
+              placeholder="{{ 'sections.footer.email_placeholder' | t }}"
+              required
+            >
+            <button type="submit">{{ 'sections.footer.submit_label' | t }}</button>
+          {% endform %}
+        {% else %}
+          <p>{{ 'sections.footer.about_text' | t }}</p>
+        {% endif %}
+      </div>
+    </div>
+    <p class="site-footer__copyright">
+      &copy; {{ 'now' | date: '%Y' }}
+      {{ shop.name }}
+    </p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "footer_menu",
+      "label": "Footer menu",
+      "default": "footer-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

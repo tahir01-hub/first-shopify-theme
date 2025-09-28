@@ -1,0 +1,19 @@
+<section class="page" role="main" aria-labelledby="page-{{ page.id }}">
+  <div class="container" data-animate>
+    <h1 id="page-{{ page.id }}" class="page__title">{{ page.title }}</h1>
+    <div class="page__content">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page content",
+  "tag": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Page"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,125 @@
+{% if section.settings.product != blank %}
+  {% assign spotlight_product = all_products[section.settings.product] %}
+{% endif %}
+
+<section class="product-spotlight" role="region" aria-labelledby="ProductSpotlightHeading">
+  <div class="container product-spotlight__layout" data-animate>
+    <div class="product-spotlight__media">
+      {% if spotlight_product and spotlight_product.featured_image %}
+        {{
+          spotlight_product.featured_image
+          | image_url: width: 900
+          | image_tag: class: 'product-spotlight__image', alt: spotlight_product.title
+        }}
+      {% else %}
+        <div class="product-spotlight__placeholder">{{ 'products.product.image_unavailable' | t }}</div>
+      {% endif %}
+    </div>
+    <div class="product-spotlight__content">
+      <p class="product-spotlight__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 id="ProductSpotlightHeading" class="product-spotlight__heading">{{ section.settings.heading }}</h2>
+      {% if spotlight_product %}
+        <p class="product-spotlight__title">{{ spotlight_product.title }}</p>
+        <p class="product-spotlight__price">{{ spotlight_product.price | money }}</p>
+      {% endif %}
+      <p class="product-spotlight__description">{{ section.settings.description }}</p>
+      <ul class="product-spotlight__bullets" role="list">
+        {% for block in section.blocks %}
+          <li class="product-spotlight__bullet" {{ block.shopify_attributes }}>{{ block.settings.bullet }}</li>
+        {% endfor %}
+      </ul>
+      {% if spotlight_product %}
+        <div class="product-spotlight__buttons">
+          <a class="product-spotlight__cta" href="{{ spotlight_product.url }}">{{ section.settings.primary_cta }}</a>
+          {% if section.settings.secondary_cta_label != blank and section.settings.secondary_cta_url != blank %}
+            <a
+              class="product-spotlight__cta product-spotlight__cta--ghost"
+              href="{{ section.settings.secondary_cta_url }}"
+            >
+              {{- section.settings.secondary_cta_label -}}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product spotlight",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Editor’s pick"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Premium must-have"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Crafted for humid weather and busy lifestyles—perfect for Pakistani summers."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta",
+      "label": "Primary CTA label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary CTA label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary CTA link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bullet",
+      "name": "Bullet",
+      "settings": [
+        {
+          "type": "text",
+          "id": "bullet",
+          "label": "Bullet point",
+          "default": "Free shipping across Pakistan"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Product spotlight",
+      "blocks": [
+        {
+          "type": "bullet"
+        },
+        {
+          "type": "bullet"
+        },
+        {
+          "type": "bullet"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

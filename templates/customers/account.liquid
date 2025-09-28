@@ -1,0 +1,50 @@
+<section class="customer-account" role="main" aria-labelledby="account-title">
+  <div class="container">
+    <h1 id="account-title">{{ 'customer.account.title' | t }}</h1>
+    <div class="account__details">
+      <h2>{{ 'customer.account.details' | t }}</h2>
+      <p>{{ customer.default_address | format_address }}</p>
+    </div>
+    <div class="account__orders">
+      <h2>{{ 'customer.orders.title' | t }}</h2>
+      {% if customer.orders_count > 0 %}
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'customer.orders.order_number' | t }}</th>
+              <th scope="col">{{ 'customer.orders.date' | t }}</th>
+              <th scope="col">{{ 'customer.orders.payment_status' | t }}</th>
+              <th scope="col">{{ 'customer.orders.fulfillment_status' | t }}</th>
+              <th scope="col">{{ 'customer.orders.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% paginate customer.orders by 10 %}
+              {% for order in customer.orders %}
+                <tr>
+                  <td data-label="{{ 'customer.orders.order_number' | t }}">
+                    {{ order.name | link_to: order.customer_url }}
+                  </td>
+                  <td data-label="{{ 'customer.orders.date' | t }}">{{ order.created_at | date: format: 'date' }}</td>
+                  <td data-label="{{ 'customer.orders.payment_status' | t }}">{{ order.financial_status_label }}</td>
+                  <td data-label="{{ 'customer.orders.fulfillment_status' | t }}">
+                    {{ order.fulfillment_status_label }}
+                  </td>
+                  <td data-label="{{ 'customer.orders.total' | t }}">{{ order.total_price | money }}</td>
+                </tr>
+              {% endfor %}
+              {% if paginate.pages > 1 %}
+                <tr>
+                  <td colspan="5">{{ paginate | default_pagination }}</td>
+                </tr>
+              {% endif %}
+            {% endpaginate %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>{{ 'customer.orders.none' | t }}</p>
+      {% endif %}
+    </div>
+    <a class="account__logout" href="{{ routes.account_logout_url }}">{{ 'customer.account.log_out' | t }}</a>
+  </div>
+</section>

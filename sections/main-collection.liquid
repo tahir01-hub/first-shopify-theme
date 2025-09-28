@@ -1,0 +1,40 @@
+{% assign current_collection = collection %}
+<section class="collection" role="main" aria-labelledby="collection-{{ current_collection.id }}">
+  <div class="container" data-animate>
+    <header class="collection__header">
+      <h1 id="collection-{{ current_collection.id }}">{{ current_collection.title }}</h1>
+      {% if section.settings.show_description and current_collection.description != blank %}
+        <div class="collection__description">{{ current_collection.description }}</div>
+      {% endif %}
+    </header>
+
+    {% if current_collection.products_count > 0 %}
+      <div class="collection__grid">
+        {% for product in current_collection.products %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>{{ 'collections.general.no_matches' | t }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection"
+    }
+  ]
+}
+{% endschema %}

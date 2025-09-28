@@ -1,0 +1,100 @@
+<section class="value-props" role="region" aria-labelledby="ValuePropsHeading">
+  <div class="container" data-animate>
+    <div class="value-props__intro">
+      {% assign value_props_eyebrow_fallback = 'sections.value_props.default_eyebrow' | t %}
+      {% assign value_props_eyebrow = section.settings.eyebrow | default: value_props_eyebrow_fallback %}
+      <p class="value-props__eyebrow">{{ value_props_eyebrow }}</p>
+      <h2 id="ValuePropsHeading" class="value-props__heading">{{ section.settings.heading }}</h2>
+      {% assign value_props_subheading = section.settings.subheading | default: settings.shipping_note %}
+      {% if value_props_subheading != blank %}
+        <p class="value-props__subheading">{{ value_props_subheading }}</p>
+      {% endif %}
+    </div>
+    <div class="value-props__grid">
+      {% for block in section.blocks %}
+        <article class="value-prop" {{ block.shopify_attributes }}>
+          {% if block.settings.icon != blank %}
+            <div class="value-prop__icon">
+              {{
+                block.settings.icon
+                | image_url: width: 96
+                | image_tag: class: 'value-prop__image', alt: block.settings.title
+              }}
+            </div>
+          {% endif %}
+          <h3 class="value-prop__title">{{ block.settings.title }}</h3>
+          <p class="value-prop__text">{{ block.settings.text }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Value propositions",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why shop with us"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built for shoppers in Pakistan"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Same-day delivery in major cities, cash on delivery nationwide, and responsive Urdu/English support."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prop",
+      "name": "Value prop",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cash on delivery"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Pay when your order arrives at your doorstep anywhere in Pakistan."
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Custom icon"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Value propositions",
+      "blocks": [
+        {
+          "type": "prop"
+        },
+        {
+          "type": "prop"
+        },
+        {
+          "type": "prop"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
