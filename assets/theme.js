@@ -60,24 +60,34 @@ function animateInView(root = document) {
   }
 
   if (!themeState.observer) {
+    const easing = (t) => 1 - Math.pow(1 - t, 3);
     themeState.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            entry.target.style.setProperty(
+              "--animate-delay",
+              `${0.08 + easing(entry.intersectionRatio) * 0.18}s`,
+            );
+            entry.target.style.setProperty(
+              "--animate-offset",
+              `${16 - easing(entry.intersectionRatio) * 8}px`,
+            );
             themeState.observer.unobserve(entry.target);
           }
         });
       },
       {
-        rootMargin: "0px 0px -10% 0px",
-        threshold: 0.2,
+        rootMargin: "0px 0px -12% 0px",
+        threshold: [0.15, 0.45, 0.75],
       },
     );
   }
 
-  nodes.forEach((node) => {
+  nodes.forEach((node, index) => {
     if (!node.classList.contains("is-visible")) {
+      node.style.setProperty("--animate-index", index);
       themeState.observer.observe(node);
     }
   });
@@ -192,6 +202,23 @@ function initTheme(root = document) {
   animateInView(root);
   initCountdowns(root);
   initFaq(root);
+
+  const parallaxNodes = root.querySelectorAll("[data-parallax]");
+  parallaxNodes.forEach((node) => {
+    if (node.__parallaxHandler) {
+      window.removeEventListener("mousemove", node.__parallaxHandler);
+    }
+
+    node.__parallaxHandler = (event) => {
+      const rect = node.getBoundingClientRect();
+      const offsetX = (event.clientX - (rect.left + rect.width / 2)) / rect.width;
+      const offsetY = (event.clientY - (rect.top + rect.height / 2)) / rect.height;
+      node.style.setProperty("--parallax-x", `${offsetX * 8}px`);
+      node.style.setProperty("--parallax-y", `${offsetY * 8}px`);
+    };
+
+    window.addEventListener("mousemove", node.__parallaxHandler, { passive: true });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {

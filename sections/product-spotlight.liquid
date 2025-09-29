@@ -3,8 +3,10 @@
 {% endif %}
 
 <section class="product-spotlight" role="region" aria-labelledby="ProductSpotlightHeading">
-  <div class="container product-spotlight__layout" data-animate>
-    <div class="product-spotlight__media">
+  <div class="container">
+    <div class="product-spotlight__shell glass-panel glass-panel--floating section__inner" data-animate>
+      <div class="product-spotlight__layout">
+        <div class="product-spotlight__media">
       {% if spotlight_product and spotlight_product.featured_image %}
         {{
           spotlight_product.featured_image
@@ -14,33 +16,35 @@
       {% else %}
         <div class="product-spotlight__placeholder">{{ 'products.product.image_unavailable' | t }}</div>
       {% endif %}
-    </div>
-    <div class="product-spotlight__content">
-      <p class="product-spotlight__eyebrow">{{ section.settings.eyebrow }}</p>
-      <h2 id="ProductSpotlightHeading" class="product-spotlight__heading">{{ section.settings.heading }}</h2>
-      {% if spotlight_product %}
-        <p class="product-spotlight__title">{{ spotlight_product.title }}</p>
-        <p class="product-spotlight__price">{{ spotlight_product.price | money }}</p>
-      {% endif %}
-      <p class="product-spotlight__description">{{ section.settings.description }}</p>
-      <ul class="product-spotlight__bullets" role="list">
-        {% for block in section.blocks %}
-          <li class="product-spotlight__bullet" {{ block.shopify_attributes }}>{{ block.settings.bullet }}</li>
-        {% endfor %}
-      </ul>
-      {% if spotlight_product %}
-        <div class="product-spotlight__buttons">
-          <a class="product-spotlight__cta" href="{{ spotlight_product.url }}">{{ section.settings.primary_cta }}</a>
-          {% if section.settings.secondary_cta_label != blank and section.settings.secondary_cta_url != blank %}
-            <a
-              class="product-spotlight__cta product-spotlight__cta--ghost"
-              href="{{ section.settings.secondary_cta_url }}"
-            >
-              {{- section.settings.secondary_cta_label -}}
-            </a>
+        </div>
+        <div class="product-spotlight__content">
+          <p class="product-spotlight__eyebrow">{{ section.settings.eyebrow }}</p>
+          <h2 id="ProductSpotlightHeading" class="product-spotlight__heading">{{ section.settings.heading }}</h2>
+          {% if spotlight_product %}
+            <p class="product-spotlight__title">{{ spotlight_product.title }}</p>
+            <p class="product-spotlight__price">{{ spotlight_product.price | money }}</p>
+          {% endif %}
+          <p class="product-spotlight__description">{{ section.settings.description }}</p>
+          <ul class="product-spotlight__bullets" role="list">
+            {% for block in section.blocks %}
+              <li class="product-spotlight__bullet" {{ block.shopify_attributes }}>{{ block.settings.bullet }}</li>
+            {% endfor %}
+          </ul>
+          {% if spotlight_product %}
+            <div class="product-spotlight__buttons">
+              <a class="glass-button" href="{{ spotlight_product.url }}">{{ section.settings.primary_cta }}</a>
+              {% if section.settings.secondary_cta_label != blank and section.settings.secondary_cta_url != blank %}
+                <a
+                  class="glass-button glass-button--ghost"
+                  href="{{ section.settings.secondary_cta_url }}"
+                >
+                  {{- section.settings.secondary_cta_label -}}
+                </a>
+              {% endif %}
+            </div>
           {% endif %}
         </div>
-      {% endif %}
+      </div>
     </div>
   </div>
 </section>

@@ -1,24 +1,26 @@
 <section class="social-proof" role="region" aria-labelledby="SocialProofHeading">
-  <div class="container" data-animate>
-    <div class="social-proof__intro">
-      <p class="social-proof__eyebrow">{{ section.settings.eyebrow }}</p>
-      <h2 id="SocialProofHeading" class="social-proof__heading">{{ section.settings.heading }}</h2>
-      <p class="social-proof__subheading">{{ section.settings.subheading }}</p>
-    </div>
-    <div class="social-proof__logos">
-      {% for block in section.blocks %}
-        <div class="social-proof__logo" {{ block.shopify_attributes }}>
-          {% if block.settings.logo != blank %}
-            {{
-              block.settings.logo
-              | image_url: width: 200
-              | image_tag: alt: block.settings.alt_text, class: 'social-proof__image'
-            }}
-          {% else %}
-            <span class="social-proof__placeholder">{{ block.settings.alt_text }}</span>
-          {% endif %}
-        </div>
-      {% endfor %}
+  <div class="container">
+    <div class="social-proof__shell glass-panel glass-panel--floating section__inner" data-animate>
+      <div class="social-proof__intro">
+        <p class="social-proof__eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 id="SocialProofHeading" class="social-proof__heading">{{ section.settings.heading }}</h2>
+        <p class="social-proof__subheading">{{ section.settings.subheading }}</p>
+      </div>
+      <div class="social-proof__logos">
+        {% for block in section.blocks %}
+          <div class="social-proof__logo glass-panel glass-panel--floating" {{ block.shopify_attributes }}>
+            {% if block.settings.logo != blank %}
+              {{
+                block.settings.logo
+                | image_url: width: 200
+                | image_tag: alt: block.settings.alt_text, class: 'social-proof__image'
+              }}
+            {% else %}
+              <span class="social-proof__placeholder">{{ block.settings.alt_text }}</span>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>

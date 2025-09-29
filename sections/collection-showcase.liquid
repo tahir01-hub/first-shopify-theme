@@ -1,6 +1,7 @@
 <section class="collection-showcase" role="region" aria-labelledby="CollectionShowcaseHeading">
-  <div class="container collection-showcase__container" data-animate>
-    <header class="collection-showcase__header">
+  <div class="container">
+    <div class="collection-showcase__shell glass-panel glass-panel--floating section__inner" data-animate>
+      <header class="collection-showcase__header">
       {% if section.settings.eyebrow != blank %}
         <p class="collection-showcase__eyebrow">{{ section.settings.eyebrow }}</p>
       {% endif %}
@@ -13,10 +14,10 @@
       {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
         <a class="collection-showcase__cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
       {% endif %}
-    </header>
+      </header>
 
-    {% if section.blocks.size > 0 %}
-      <div class="collection-showcase__grid">
+      {% if section.blocks.size > 0 %}
+        <div class="collection-showcase__grid">
         {% for block in section.blocks %}
           {% assign block_collection = collections[block.settings.collection] %}
           <article class="collection-card" role="listitem" {{ block.shopify_attributes }}>
@@ -73,8 +74,9 @@
             </a>
           </article>
         {% endfor %}
-      </div>
-    {% endif %}
+        </div>
+      {% endif %}
+    </div>
   </div>
 </section>
 

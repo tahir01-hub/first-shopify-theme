@@ -16,41 +16,43 @@
     {% endif %}
   </div>
 
-  <div class="hero__content hero__content--{{ section.settings.layout_alignment }}" data-animate>
-    {% if section.settings.badge_text != blank %}
-      <span class="hero__badge">{{ section.settings.badge_text }}</span>
-    {% endif %}
-    {% if section.settings.tagline != blank %}
-      <p class="hero__tagline">{{ section.settings.tagline }}</p>
-    {% endif %}
-    <h1 class="hero__heading">{{ section.settings.heading }}</h1>
-    {% if section.settings.highlight_text != blank %}
-      <p class="hero__highlight">{{ section.settings.highlight_text }}</p>
-    {% endif %}
-    <p class="hero__subheading">{{ section.settings.subheading }}</p>
-    <div class="hero__actions">
-      {% if section.settings.primary_link != blank and section.settings.primary_label != blank %}
-        <a class="hero__cta" href="{{ section.settings.primary_link }}">{{ section.settings.primary_label }}</a>
+  <div class="container hero__inner section__inner">
+    <div class="hero__content hero__content--{{ section.settings.layout_alignment }} glass-panel glass-panel--floating" data-animate>
+      {% if section.settings.badge_text != blank %}
+        <span class="hero__badge">{{ section.settings.badge_text }}</span>
       {% endif %}
-      {% if section.settings.secondary_link != blank and section.settings.secondary_label != blank %}
-        <a class="hero__cta hero__cta--ghost" href="{{ section.settings.secondary_link }}">
-          {{- section.settings.secondary_label -}}
-        </a>
+      {% if section.settings.tagline != blank %}
+        <p class="hero__tagline">{{ section.settings.tagline }}</p>
+      {% endif %}
+      <h1 class="hero__heading">{{ section.settings.heading }}</h1>
+      {% if section.settings.highlight_text != blank %}
+        <p class="hero__highlight">{{ section.settings.highlight_text }}</p>
+      {% endif %}
+      <p class="hero__subheading">{{ section.settings.subheading }}</p>
+      <div class="hero__actions">
+        {% if section.settings.primary_link != blank and section.settings.primary_label != blank %}
+          <a class="hero__cta glass-button" href="{{ section.settings.primary_link }}">{{ section.settings.primary_label }}</a>
+        {% endif %}
+        {% if section.settings.secondary_link != blank and section.settings.secondary_label != blank %}
+          <a class="hero__cta glass-button glass-button--ghost" href="{{ section.settings.secondary_link }}">
+            {{- section.settings.secondary_label -}}
+          </a>
+        {% endif %}
+      </div>
+      {% if section.blocks.size > 0 %}
+        <ul class="hero__features" role="list">
+          {% for block in section.blocks %}
+            <li class="hero__feature" {{ block.shopify_attributes }}>{{ block.settings.feature_text }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if section.settings.enable_scroll_indicator %}
+        <div class="hero__scroll" aria-hidden="true">
+          <span>{{ 'sections.hero.scroll' | t }}</span>
+          <span class="hero__scroll-icon"></span>
+        </div>
       {% endif %}
     </div>
-    {% if section.blocks.size > 0 %}
-      <ul class="hero__features" role="list">
-        {% for block in section.blocks %}
-          <li class="hero__feature" {{ block.shopify_attributes }}>{{ block.settings.feature_text }}</li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-    {% if section.settings.enable_scroll_indicator %}
-      <div class="hero__scroll" aria-hidden="true">
-        <span>{{ 'sections.hero.scroll' | t }}</span>
-        <span class="hero__scroll-icon"></span>
-      </div>
-    {% endif %}
   </div>
 </section>
 
